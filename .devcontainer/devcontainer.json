@@ -1,0 +1,30 @@
+{
+  "name": "AI Engineer Bootcamp 2026",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // La ligne critique qui installe la librairie graphique Linux (libgl1) AVANT UV
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libgl1 && curl -LsSf https://astral.sh/uv/install.sh | sh && $HOME/.local/bin/uv sync",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  },
+
+  "forwardPorts": [8000],
+  
+  "portsAttributes": {
+    "8000": {
+      "label": "FastAPI App",
+      "onAutoForward": "notify"
+    }
+  }
+}
